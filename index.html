@@ -263,7 +263,7 @@ footer .fcol a{display:block}
   .row:hover .r-arrow,.row:hover .num{transform:none}
 }
 </style>
-</head>
+<link rel="stylesheet" href="premium-animations.css"></head>
 <body id="top">
 
 <div id="grid-overlay" aria-hidden="true"><div class="grid-12"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
@@ -832,5 +832,5 @@ document.addEventListener("click",function(e){
   if(anchor && currentId){ e.preventDefault(); var target=anchor.getAttribute("href"); closeDetail(); setTimeout(function(){ var el=document.querySelector(target); if(el) el.scrollIntoView({behavior: reduced?"auto":"smooth"}); },60); return; }
 });
 </script>
-</body>
+<script src="premium-animations.js" defer></script></body>
 </html>

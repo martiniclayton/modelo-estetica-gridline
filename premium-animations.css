@@ -1,0 +1,25 @@
+/* Premium animations — static Aura models, 18/12/2026
+   Integration: link this file after the site CSS and premium-animations.js before </body>.
+   Does not target range inputs or before/after slider handles. */
+:root{--ease-premium:cubic-bezier(.22,1,.36,1);--dur-premium:.7s}
+@keyframes premium-fade-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.hero,[class*="hero"],header+section:first-of-type{animation:premium-fade-rise .9s var(--ease-premium) both}
+.hero>*{animation:premium-fade-rise .9s var(--ease-premium) both}
+.hero>*:nth-child(2){animation-delay:.08s}.hero>*:nth-child(3){animation-delay:.16s}.hero>*:nth-child(4){animation-delay:.24s}
+.premium-reveal{opacity:0;transform:translateY(24px);transition:opacity var(--dur-premium) var(--ease-premium),transform var(--dur-premium) var(--ease-premium);transition-delay:calc(var(--stagger,0)*70ms)}
+.premium-reveal.is-visible{opacity:1;transform:none}
+a.button,button:not([class*="slider"]):not([class*="handle"]),.btn,[class*="cta"]{transition:transform .35s var(--ease-premium),box-shadow .35s var(--ease-premium),background-color .35s,border-color .35s,color .35s}
+.card,[class*="card"]{transition:transform .45s var(--ease-premium),box-shadow .45s var(--ease-premium)}
+.card img,[class*="card"] img{transition:transform .8s var(--ease-premium)}
+nav a,.nav a,header a{position:relative}
+nav a::after,.nav a::after{content:"";position:absolute;left:0;bottom:-4px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s var(--ease-premium)}
+@media(hover:hover) and (pointer:fine){
+ a.button:hover,button:not([class*="slider"]):not([class*="handle"]):hover,.btn:hover,[class*="cta"]:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.16)}
+ .card:hover,[class*="card"]:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
+ .card:hover img,[class*="card"]:hover img{transform:scale(1.045)}
+ nav a:hover::after,.nav a:hover::after{transform:scaleX(1);transform-origin:left}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .premium-reveal{opacity:1;transform:none}
+}
